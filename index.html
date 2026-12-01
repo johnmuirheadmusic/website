@@ -9,6 +9,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=43">
+<script>
+if(/(^|\.)johnmuirhead\.com$/.test(location.hostname)){
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','897198994093973');fbq('track','PageView');
+/* Every click to a ticket seller or streaming service counts as a Meta "Lead". */
+(function(){var T=/(ticketmaster|eventbrite|seated\.com|ticketweb|showclix|universe\.com|dice\.fm|bandsintown|songkick|tixr|eventim|showpass|ticketscene|tickettailor)/i,
+S=/(open\.spotify\.com|spotify\.link|music\.apple\.com|youtube\.com|youtu\.be|music\.youtube|music\.amazon|amazon\.[a-z.]+\/music|bandcamp\.com|tidal\.com|deezer\.com)/i;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.fbq)return;var h=a.href,c=T.test(h)?'tickets':S.test(h)?'streaming':null;if(!c)return;
+var name=(a.getAttribute('aria-label')||a.textContent||'').replace(/\s+/g,' ').trim().slice(0,80);
+fbq('track','Lead',{content_category:c,content_name:name,page:location.pathname,destination:a.hostname});},true);})();
+}
+</script>
+
 </head>
 <body class="home">
 <header class="site-header">

@@ -2,7 +2,8 @@ import re,sys
 D=sys.argv[1]
 TEST_SITE='--test' in sys.argv   # --test: hide from search engines (for preview copies like hqrecords.io/jmtest1)
 V='43'  # stylesheet cache-buster
-META_PIXEL=''  # Meta Pixel / dataset ID. Empty = no pixel on the site.
+META_PIXEL='897198994093973'  # Meta Pixel / dataset ID (same pixel the Squarespace site used). Empty = no pixel.
+# The pixel only runs on johnmuirhead.com, so test copies (github.io, previews) don't send fake leads.
 def icon(n):
     s=open(f'{D}/icons/{n}.svg').read()
     s=re.sub(r'<title>.*?</title>','',s)
@@ -30,6 +31,7 @@ def pixel_head():
     if not META_PIXEL: return ''
     return f"""
 <script>
+if(/(^|\\.)johnmuirhead\\.com$/.test(location.hostname)){{
 !function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','{META_PIXEL}');fbq('track','PageView');
 /* Every click to a ticket seller or streaming service counts as a Meta "Lead". */
@@ -38,8 +40,9 @@ S=/(open\\.spotify\\.com|spotify\\.link|music\\.apple\\.com|youtube\\.com|youtu\
 document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.fbq)return;var h=a.href,c=T.test(h)?'tickets':S.test(h)?'streaming':null;if(!c)return;
 var name=(a.getAttribute('aria-label')||a.textContent||'').replace(/\\s+/g,' ').trim().slice(0,80);
 fbq('track','Lead',{{content_category:c,content_name:name,page:location.pathname,destination:a.hostname}});}},true);}})();
+}}
 </script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id={META_PIXEL}&ev=PageView&noscript=1" alt=""></noscript>"""
+"""
 
 def page(file,title,desc,body,current=None,seated=False,home=False):
     ROBOTS='\n<meta name="robots" content="noindex, nofollow">' if TEST_SITE else ''
