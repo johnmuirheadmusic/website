@@ -46,7 +46,7 @@ Source: *John Muirhead / The Nomad — Brand Guidelines V2*. Warm, worn, lived-i
 - Music = the "The Nomad & The Never Ending Road" album logo, "New album / Out now", platform icons in one row (always one line, even on phones), then three tilting LP cards (the images from the Shopify vinyl listing; jacket and record are transparent cut-outs) and a "Get the vinyl" button. No Spotify embed and no credits section (both removed on request).
 - Contact = "Management" + info@enlightenedmanagement.com (plain email, no button) + the Laylo form. Photo: John at the diesel pumps, in colour.
 - Sign Up = "Join the Travellers" / "Let's keep in touch." + the Laylo form. Spelling is "Travellers" (Canadian).
-- No EPK page.
+- EPK page added Dec 2026 at John's request (`electronic-press-kit.html`, same URL as the old Squarespace EPK). Not in the main nav.
 
 ## Live integrations
 
@@ -58,3 +58,11 @@ Source: *John Muirhead / The Nomad — Brand Guidelines V2*. Warm, worn, lived-i
 ## Checking changes
 
 Always check at three sizes: phone (375×812), a short laptop window (about 1000×490 — John's MacBook Air with the browser not full-screen exposed real layout bugs here), and a full laptop (1440×790). Watch for: John's face clipped by the torn edge on the home page, music icons falling below the fold, horizontal scrolling on phones.
+
+## Short links carried over from Squarespace (Dec 2026)
+
+John uses johnmuirhead.com/<slug> links in ads, bios and posters, so these were rebuilt in `tools/build.py` (sections after SIGN UP) and are not in the nav:
+- City pages: `toronto`, `georgetown` (CITIES list). Add a city by adding a row.
+- Song/release pages: `colours`, `colours-alt`, `littlebitlonely`, `dontmind`, `itriedlove`, `purpleheart`, `lovedyouwell`, `everything-everywhere-reimagined`, `thenomad`, `thenomad-1`, `theneverendingroad`, `sideroads` (SONGS list). Streaming URLs copied from the old pages; the Spotify playlist links on some are deliberate (ad funnels).
+- `links` (link-in-bio) and `electronic-press-kit`.
+- `404.html` redirects retired Squarespace slugs (old city pages to tour, `home`, `cart`, etc.) and fixes capitalised links like /Toronto. Map is `TOUR_SLUGS` + `KEEP` in build.py.
