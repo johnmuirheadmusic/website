@@ -55,6 +55,7 @@ def page(file,title,desc,body,current=None,seated=False,home=False):
 <title>{title}</title>
 <meta name="description" content="{desc}">{ROBOTS}
 <meta name="theme-color" content="#31261d">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v={V}">{pixel_head()}
@@ -313,6 +314,7 @@ var t=M[slug];if(t){{location.replace(t==="SHOP"?SHOP:base+(t==="index"?"":t));}
 }})();
 </script>
 <meta name="theme-color" content="#31261d">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v={V}">
 </head><body>
