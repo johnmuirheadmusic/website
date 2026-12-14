@@ -254,7 +254,7 @@ for slug,title,kick,note,bg,logo,links,extra in SONGS:
 </section>''')
 
 # ---------- LINKS (link-in-bio) ----------
-LINKS_LIST=[('Stream The Nomad &amp; The Never Ending Road','theneverendingroad.html'),('Get the vinyl',L['vinyl']),('Tour tickets','tour.html'),('Join the Travellers','signup.html'),('Merch store',SHOP),('Join the community on Discord','https://discord.gg/CAjuP5R5sQ')]
+LINKS_LIST=[('Stream The Nomad &amp; The Never Ending Road','theneverendingroad.html'),('Get the vinyl',L['vinyl']),('Tour tickets','tour.html'),('Join the Travellers','signup.html'),('Merch store',SHOP),('Join the community on Discord','https://discord.gg/CAjuP5R5sQ'),('Sign up to DistroKid','https://distrokid.com/vip/seven/1122035')]
 lk=''.join(f'<a class="btn" href="{h}"'+(' target="_blank" rel="noopener"' if h.startswith('http') else '')+f'>{t}</a>' for t,h in LINKS_LIST)
 page('links.html','Links | John Muirhead','Music, tour tickets, vinyl and more from John Muirhead.',f'''<section class="title-scene full">
   <img class="scene-bg toned" src="img/road.jpg" alt="">
